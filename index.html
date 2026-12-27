@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#090d18" />
+  <title>NEON RUN — Midnight Expressway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="game" class="game-shell">
+    <canvas id="world" aria-label="Driving game"></canvas>
+    <div class="vignette"></div>
+    <div class="scanlines"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Neon Run home"><span class="brand-mark">N</span><span>NEON<span class="brand-light">RUN</span></span></a>
+      <div class="top-status"><span class="live-dot"></span> MIDNIGHT EXPRESSWAY <span class="status-divider">/</span> TOKYO, JP</div>
+      <button class="icon-btn pause-btn" id="pauseBtn" aria-label="Pause game">Ⅱ</button>
+    </header>
+
+    <section class="hud" aria-live="polite">
+      <div class="hud-left"><span class="hud-label">SCORE</span><strong id="score">000000</strong><div class="combo" id="combo">CLEAN RUN <span>×1</span></div></div>
+      <div class="speed-block"><div class="speed-number"><span id="speed">000</span><small>KM/H</small></div><div class="speed-track"><i id="speedFill"></i></div></div>
+      <div class="hud-right"><span class="hud-label">DISTANCE</span><strong><span id="distance">0.0</span><small> KM</small></strong><div class="lane-readout">LANE <span id="laneRead">02</span><span class="lane-dashes"> — — — </span></div></div>
+    </section>
+
+    <div class="center-toast" id="toast"></div>
+    <div class="bottom-hud"><div class="key-hint"><kbd>←</kbd><kbd>→</kbd><span>STEER</span></div><div class="key-hint"><kbd>↑</kbd><span>ACCELERATE</span></div><div class="key-hint"><kbd>↓</kbd><span>BRAKE</span></div><div class="bottom-note">THREE LANES. ONE RULE: DON'T CRASH.</div></div>
+
+    <section class="overlay main-menu" id="mainMenu">
+      <div class="menu-eyebrow"><span class="eyebrow-line"></span> NIGHT DRIVE SERIES <span class="eyebrow-line"></span></div>
+      <h1>OWN THE<br><em>NIGHT.</em></h1>
+      <p class="menu-sub">The city never sleeps. Neither should you.</p>
+      <div class="menu-actions"><button class="primary-btn" id="playBtn"><span>START DRIVING</span><b>↗</b></button><button class="secondary-btn" id="garageBtn">GARAGE <span>→</span></button></div>
+      <div class="menu-bottom"><span>01 / 03 — SHINJUKU LOOP</span><span>BEST <b id="bestScore">000000</b></span></div>
+      <div class="menu-car-name"><span class="tiny-line"></span> YOUR RIDE <b id="currentCarName">NOVA GT</b></div>
+    </section>
+
+    <section class="overlay garage hidden" id="garage">
+      <button class="back-btn" data-back>← BACK</button><div class="section-kicker">THE COLLECTION / 01</div><h2>CHOOSE YOUR<br><em>MACHINE.</em></h2>
+      <div class="car-card"><div class="car-visual" id="carVisual"><div class="car-glow"></div><div class="mini-car"><i></i><b></b><em></em></div></div><div class="car-info"><div class="car-count" id="carCount">01 / 04</div><h3 id="carName">NOVA GT</h3><p id="carDesc">Balanced, precise, born for the boulevard.</p><div class="stats"><label>TOP SPEED <i><b id="statSpeed" style="width:70%"></b></i></label><label>HANDLING <i><b id="statHandle" style="width:75%"></b></i></label></div><div class="car-price" id="carPrice">OWNED <span>✓</span></div><button class="primary-btn buy-btn" id="buyBtn">SELECT CAR <b>↗</b></button></div><button class="carousel-arrow prev" id="prevCar">←</button><button class="carousel-arrow next" id="nextCar">→</button></div>
+      <div class="garage-footer"><span>YOUR CREDITS <b id="credits">1,250</b> CR</span><span>UNLOCK MORE CARS BY DRIVING</span></div>
+    </section>
+
+    <section class="overlay panel hidden" id="settings"><button class="back-btn" data-back>← BACK</button><div class="section-kicker">PREFERENCES / 03</div><h2>YOUR<br><em>SETUP.</em></h2><div class="settings-list"><label class="setting-row"><span><b>MUSIC VOLUME</b><small>Soundtrack level</small></span><input id="musicVolume" type="range" min="0" max="100" value="35"><strong id="musicValue">35%</strong></label><label class="setting-row"><span><b>SOUND EFFECTS</b><small>Engine, road & impacts</small></span><input id="soundVolume" type="range" min="0" max="100" value="65"><strong id="soundValue">65%</strong></label><label class="setting-row"><span><b>GRAPHICS QUALITY</b><small>Choose what your device can handle</small></span><select id="quality"><option value="high">HIGH — Cinematic</option><option value="medium">MEDIUM — Balanced</option><option value="low">LOW — Performance</option></select></label><label class="setting-row toggle-row"><span><b>CAMERA SHAKE</b><small>Impact feedback</small></span><input id="shakeToggle" type="checkbox" checked><span class="toggle"></span></label></div><div class="settings-tip">TIP: Lower graphics quality for a smoother ride on older devices.</div></section>
+
+    <section class="overlay panel hidden" id="achievements"><button class="back-btn" data-back>← BACK</button><div class="section-kicker">MILESTONES / 02</div><h2>THE ROAD<br><em>REMEMBERS.</em></h2><div class="achievement-list" id="achievementList"></div><div class="garage-footer"><span id="achievementProgress">0 / 4 UNLOCKED</span><span>KEEP MOVING FORWARD</span></div></section>
+
+    <section class="overlay pause-screen hidden" id="pauseScreen"><div class="section-kicker">TAKE A BREATHER</div><h2>PAUSED<span>.</span></h2><p>The city can wait.</p><button class="primary-btn" id="resumeBtn">BACK TO THE ROAD <b>↗</b></button><button class="secondary-btn" id="quitBtn">END RUN</button></section>
+
+    <section class="overlay crash-screen hidden" id="crashScreen"><div class="section-kicker">RUN COMPLETE</div><h2>TOO<br><em>CLOSE.</em></h2><p>Every great driver finds their limit.</p><div class="run-result"><span>RUN SCORE <b id="finalScore">000000</b></span><span>DISTANCE <b id="finalDistance">0.0 KM</b></span></div><button class="primary-btn" id="retryBtn">ONE MORE RUN <b>↗</b></button><button class="secondary-btn" id="crashHomeBtn">MAIN MENU</button></section>
+
+    <nav class="side-nav"><button data-panel="achievements"><span>✧</span> ACHIEVEMENTS</button><button data-panel="settings"><span>⚙</span> SETTINGS</button></nav>
+    <div class="toast-message" id="message"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
